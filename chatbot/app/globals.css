@@ -1,0 +1,37 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+  color-scheme: light;
+}
+
+html, body {
+  height: 100%;
+  background-color: #ffffff;
+  color: #111827;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+
+/* Print / PDF export */
+@media print {
+  /* Ensure full color fidelity */
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Let the chat content fill the page */
+  html, body { height: auto; overflow: visible; }
+
+  /* Remove card shadows that waste ink */
+  * { box-shadow: none !important; }
+
+  /* Keep charts and tables from splitting across pages */
+  .recharts-wrapper, table { break-inside: avoid; page-break-inside: avoid; }
+
+  /* Reasonable font size for print */
+  body { font-size: 11pt; }
+}
